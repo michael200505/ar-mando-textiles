@@ -1,0 +1,25 @@
+{
+  "name": "AR-MANDO Servicios textiles",
+  "short_name": "AR-MANDO",
+  "description": "Sistema de gestión de clientes, máquinas y cobros para AR-MANDO Servicios textiles",
+  "theme_color": "#111b3a",
+  "background_color": "#111b3a",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "images/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

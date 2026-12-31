@@ -1,0 +1,44 @@
+<!-- Barra superior (solo visible si inició sesión) -->
+<header class="topbar" *ngIf="auth.estaAutenticado()">
+  <div class="brand">
+    <img src="images/logo.jpeg" alt="AR-MANDO Servicios textiles" class="logo" />
+  </div>
+
+  <!-- Navegación en PC -->
+  <nav class="nav-desktop">
+    <a routerLink="/nuevo-trabajo" routerLinkActive="active">➕ Nuevo Trabajo</a>
+    <a routerLink="/cobros" routerLinkActive="active">💰 Cobros por Cliente</a>
+    <a routerLink="/reporte-maquinas" routerLinkActive="active">📊 Reporte de Máquinas</a>
+    <a routerLink="/mis-maquinas" routerLinkActive="active">⚙️ Mis Máquinas</a>
+  </nav>
+
+  <div class="topbar-right">
+    <div class="admin-badge">Admin</div>
+    <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+  </div>
+</header>
+
+<!-- Contenido de cada pantalla -->
+<main [class.container]="auth.estaAutenticado()">
+  <router-outlet />
+</main>
+
+<!-- Barra inferior fija (solo celular y con sesión iniciada) -->
+<nav class="nav-mobile" *ngIf="auth.estaAutenticado()">
+  <a routerLink="/nuevo-trabajo" routerLinkActive="active">
+    <span class="icon">➕</span>
+    <span>Nuevo</span>
+  </a>
+  <a routerLink="/cobros" routerLinkActive="active">
+    <span class="icon">💰</span>
+    <span>Cobros</span>
+  </a>
+  <a routerLink="/reporte-maquinas" routerLinkActive="active">
+    <span class="icon">📊</span>
+    <span>Reporte</span>
+  </a>
+  <a routerLink="/mis-maquinas" routerLinkActive="active">
+    <span class="icon">⚙️</span>
+    <span>Máquinas</span>
+  </a>
+</nav>

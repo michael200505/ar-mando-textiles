@@ -1,0 +1,127 @@
+.topbar {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.brand .logo {
+  height: 44px;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 2px 6px;
+  object-fit: contain;
+}
+
+.nav-desktop {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-desktop a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-desktop a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-desktop a.active {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-badge {
+  font-size: 0.85rem;
+  background: rgba(255, 193, 7, 0.18);
+  color: var(--color-acento);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.btn-salir {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+.btn-salir:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+
+.container {
+  max-width: 1150px;
+  margin: 24px auto;
+  padding: 0 16px 80px;
+}
+
+/* Navegación móvil */
+.nav-mobile {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--borde);
+  justify-content: space-around;
+  padding: 8px 0;
+  z-index: 100;
+}
+
+.nav-mobile a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  gap: 2px;
+}
+
+.nav-mobile a .icon {
+  font-size: 1.2rem;
+}
+
+.nav-mobile a.active {
+  color: var(--color-secundario);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none;
+  }
+  .nav-mobile {
+    display: flex;
+  }
+  .topbar {
+    padding: 10px 16px;
+  }
+  .container {
+    margin: 16px auto;
+  }
+}

@@ -1,0 +1,202 @@
+.header-maquinas {
+  margin-bottom: 18px;
+}
+
+.header-maquinas h2 {
+  color: var(--color-primario);
+}
+
+.sub {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.txt-activa {
+  color: var(--color-pagado-txt);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-card {
+  margin-bottom: 18px;
+}
+
+.form-card h3 {
+  color: var(--color-primario);
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.alert-success {
+  background: var(--color-pagado-bg);
+  color: var(--color-pagado-txt);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.row-inline {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-agregar {
+  background: var(--color-secundario);
+  color: #ffffff;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+
+.empty {
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 32px;
+}
+
+.maquinas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.maquina-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.2s;
+}
+
+.maquina-card.inactiva {
+  opacity: 0.78;
+  background: #f8fafc;
+}
+
+.maquina-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.orden {
+  background: var(--color-primario);
+  color: var(--color-acento);
+  font-weight: 700;
+  font-size: 0.82rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.maquina-info h4 {
+  color: var(--texto);
+  font-size: 1rem;
+  margin-bottom: 3px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge.activa {
+  background: var(--color-pagado-bg);
+  color: var(--color-pagado-txt);
+}
+
+.badge.pausada {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.maquina-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--borde);
+  padding-top: 10px;
+}
+
+.btn-toggle {
+  flex: 1;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+
+.btn-desactivar {
+  background: #f1f5f9;
+  color: var(--texto-suave);
+  border: 1px solid var(--borde);
+}
+
+.btn-activar {
+  background: var(--color-pagado-txt);
+  color: #ffffff;
+}
+
+.btn-icon {
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+
+.btn-icon.editar {
+  background: var(--bg-app);
+  color: var(--color-primario);
+  border: 1px solid var(--borde);
+}
+
+.btn-icon.eliminar {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.edit-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-guardar-sm {
+  flex: 1;
+  background: var(--color-secundario);
+  color: #ffffff;
+  padding: 8px;
+  font-size: 0.85rem;
+}
+
+.btn-cancelar-sm {
+  flex: 1;
+  background: #f1f5f9;
+  color: var(--texto-suave);
+  padding: 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--borde);
+}
+
+@media (max-width: 600px) {
+  .row-inline {
+    flex-direction: column;
+  }
+  .btn-agregar {
+    padding: 12px;
+  }
+}

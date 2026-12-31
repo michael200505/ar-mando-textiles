@@ -1,0 +1,39 @@
+<div class="login-wrapper">
+  <section class="login-card">
+    <img src="images/logo.jpeg" alt="AR-MANDO Servicios textiles" class="login-logo" />
+    <h2>Panel de Administración</h2>
+    <p class="sub">Ingresa tus credenciales para gestionar el taller</p>
+
+    <div *ngIf="error" class="alert-error">
+      {{ error }}
+    </div>
+
+    <form (ngSubmit)="ingresar()" class="login-form">
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          name="usuario"
+          type="text"
+          [(ngModel)]="usuario"
+          placeholder="admin"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="clave">Contraseña</label>
+        <input
+          id="clave"
+          name="clave"
+          type="password"
+          [(ngModel)]="clave"
+          placeholder="••••••••"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" class="btn-ingresar">Ingresar</button>
+    </form>
+  </section>
+</div>

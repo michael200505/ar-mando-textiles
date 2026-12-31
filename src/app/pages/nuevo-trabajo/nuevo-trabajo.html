@@ -1,0 +1,102 @@
+<div class="grid-layout">
+  <!-- Formulario Principal -->
+  <section class="card">
+    <h2>Registrar Nuevo Trabajo</h2>
+
+    <div *ngIf="mensajeExito" class="alert-success">
+      ✅ {{ mensajeExito }}
+    </div>
+
+    <!-- Cliente -->
+    <div class="field">
+      <label>Cliente</label>
+      <div class="row-inline">
+        <select [(ngModel)]="clienteId">
+          <option value="">-- Seleccionar cliente --</option>
+          <option *ngFor="let c of datos.clientes" [value]="c.id">{{ c.nombre }}</option>
+        </select>
+        <button type="button" class="btn-secondary" (click)="mostrarNuevoCliente = !mostrarNuevoCliente">
+          + Nuevo
+        </button>
+      </div>
+
+      <div *ngIf="mostrarNuevoCliente" class="mini-box">
+        <input type="text" [(ngModel)]="nuevoClienteNombre" placeholder="Nombre del cliente" />
+        <input type="tel" [(ngModel)]="nuevoClienteTelefono" placeholder="WhatsApp (opcional)" />
+        <button type="button" class="btn-primary" (click)="guardarClienteRapido()">Guardar cliente</button>
+      </div>
+    </div>
+
+    <!-- Máquinas Utilizadas -->
+    <div class="field">
+      <label>Máquinas utilizadas (opcional, puedes marcar varias)</label>
+      <div class="chips">
+        <button
+          type="button"
+          *ngFor="let m of maquinasActivas"
+          class="chip"
+          [class.selected]="maquinasSeleccionadas.includes(m.nombre)"
+          (click)="toggleMaquina(m.nombre)"
+        >
+          {{ m.nombre }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Descripción -->
+    <div class="field">
+      <label>Descripción del trabajo</label>
+      <textarea rows="2" [(ngModel)]="descripcion" placeholder="Ej: 12 pares de medias con bordado y sublimación"></textarea>
+    </div>
+
+    <!-- Valor -->
+    <div class="field">
+      <label>Valor total ($)</label>
+      <input type="number" step="0.01" min="0" [(ngModel)]="valor" placeholder="0.00" />
+    </div>
+
+    <!-- Estado -->
+    <div class="field">
+      <label>Estado de pago</label>
+      <div class="estado-grid">
+        <button
+          type="button"
+          class="estado-btn pendiente"
+          [class.active]="estado === 'pendiente'"
+          (click)="estado = 'pendiente'"
+        >
+          ⏳ Pendiente de cobro
+        </button>
+        <button
+          type="button"
+          class="estado-btn pagado"
+          [class.active]="estado === 'pagado'"
+          (click)="estado = 'pagado'"
+        >
+          ✅ Cancelado / Pagado
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-guardar" (click)="guardarTrabajo()">
+      + Guardar Trabajo
+    </button>
+  </section>
+
+  <!-- Resumen de Hoy -->
+  <aside class="card resumen">
+    <h3>Resumen de Hoy</h3>
+    <div class="stat">
+      <span>Trabajos registrados</span>
+      <strong>{{ trabajosHoy.length }}</strong>
+    </div>
+    <div class="stat">
+      <span>Pendiente hoy</span>
+      <strong class="txt-pendiente">${{ pendienteHoy.toFixed(2) }}</strong>
+    </div>
+    <div class="stat-last" *ngIf="ultimoTrabajo">
+      <span>Último registrado:</span>
+      <p>{{ ultimoTrabajo.clienteNombre }} — <strong>\${{ ultimoTrabajo.valor.toFixed(2) }}</strong></p>
+    </div>
+  </aside>
+</div>

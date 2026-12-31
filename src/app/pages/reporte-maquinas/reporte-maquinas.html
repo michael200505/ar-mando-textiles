@@ -1,0 +1,64 @@
+<div class="header-reporte">
+  <div>
+    <h2>Reporte de Máquinas</h2>
+    <p class="sub">Resumen de uso y producción de tu taller</p>
+  </div>
+
+  <div class="filtro-periodo">
+    <label for="periodo">Período:</label>
+    <select id="periodo" [(ngModel)]="periodo">
+      <option value="todo">Todo el historial</option>
+      <option value="hoy">Hoy</option>
+      <option value="semana">Últimos 7 días</option>
+      <option value="mes">Este mes</option>
+    </select>
+  </div>
+</div>
+
+<!-- Tarjetas de resumen general -->
+<div class="kpis-grid">
+  <div class="card kpi">
+    <span>Trabajos en el período</span>
+    <strong>{{ totalTrabajosPeriodo }}</strong>
+  </div>
+  <div class="card kpi">
+    <span>Total facturado</span>
+    <strong class="txt-primario">${{ totalFacturadoPeriodo.toFixed(2) }}</strong>
+  </div>
+  <div class="card kpi">
+    <span>Total cobrado</span>
+    <strong class="txt-pagado">${{ totalCobradoPeriodo.toFixed(2) }}</strong>
+  </div>
+</div>
+
+<div *ngIf="datos.maquinas.length === 0" class="card empty">
+  📊 Aún no hay máquinas registradas. Agrégalas en <strong>Mis Máquinas</strong> para ver su reporte aquí.
+</div>
+
+<section class="card" *ngIf="datos.maquinas.length > 0">
+  <h3>Uso por Máquina</h3>
+
+  <div class="lista-maquinas">
+    <div class="maquina-row" *ngFor="let item of resumenPorMaquina">
+      <div class="maquina-top">
+        <div class="nombre-wrap">
+          <strong>{{ item.nombre }}</strong>
+          <span class="estado-dot" [class.inactiva]="!item.activa">
+            {{ item.activa ? 'Activa' : 'Inactiva' }}
+          </span>
+        </div>
+        <div class="metricas">
+          <span class="pill-usos">{{ item.trabajosCount }} trabajo(s)</span>
+          <strong class="monto">${{ item.totalGenerado.toFixed(2) }}</strong>
+        </div>
+      </div>
+
+      <div class="barra-bg">
+        <div
+          class="barra-fill"
+          [style.width.%]="totalTrabajosPeriodo > 0 ? item.porcentajeUso : 0"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

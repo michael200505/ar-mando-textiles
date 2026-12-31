@@ -1,0 +1,85 @@
+<div class="header-maquinas">
+  <div>
+    <h2>Mis Máquinas</h2>
+    <p class="sub">
+      Total registradas: <strong>{{ datos.maquinas.length }}</strong> ·
+      Activas: <strong class="txt-activa">{{ activasCount }}</strong>
+    </p>
+  </div>
+</div>
+
+<section class="card form-card">
+  <h3>Agregar Nueva Máquina</h3>
+  <div *ngIf="mensaje" class="alert-success">
+    ✅ {{ mensaje }}
+  </div>
+
+  <div class="row-inline">
+    <input
+      type="text"
+      [(ngModel)]="nuevaMaquina"
+      placeholder="Ej: Sublimadora 1, Bordadora 2, Plancha Térmica..."
+      (keyup.enter)="agregar()"
+    />
+    <button type="button" class="btn-agregar" (click)="agregar()">
+      + Agregar
+    </button>
+  </div>
+</section>
+
+<div *ngIf="datos.maquinas.length === 0" class="card empty">
+  ⚙️ Aún no has registrado ninguna máquina. Agrega la primera arriba para poder seleccionarla en <strong>Nuevo Trabajo</strong>.
+</div>
+
+<div class="maquinas-grid" *ngIf="datos.maquinas.length > 0">
+  <div
+    class="card maquina-card"
+    *ngFor="let m of datos.maquinas"
+    [class.inactiva]="!m.activa"
+  >
+    <!-- Modo normal -->
+    <div class="maquina-top" *ngIf="editandoId !== m.id">
+      <div class="maquina-info">
+        <span class="orden">#{{ m.orden }}</span>
+        <div>
+          <h4>{{ m.nombre }}</h4>
+          <span class="badge" [class.activa]="m.activa" [class.pausada]="!m.activa">
+            {{ m.activa ? 'Activa' : 'Inactiva / Mantenimiento' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modo edición -->
+    <div class="edit-box" *ngIf="editandoId === m.id">
+      <input
+        type="text"
+        [(ngModel)]="nombreEditado"
+        (keyup.enter)="guardarEdicion(m.id)"
+        placeholder="Nuevo nombre"
+      />
+      <div class="edit-actions">
+        <button type="button" class="btn-guardar-sm" (click)="guardarEdicion(m.id)">Guardar</button>
+        <button type="button" class="btn-cancelar-sm" (click)="cancelarEdicion()">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="maquina-actions" *ngIf="editandoId !== m.id">
+      <button
+        type="button"
+        class="btn-toggle"
+        [class.btn-desactivar]="m.activa"
+        [class.btn-activar]="!m.activa"
+        (click)="toggleEstado(m.id)"
+      >
+        {{ m.activa ? 'Desactivar' : 'Activar' }}
+      </button>
+      <button type="button" class="btn-icon editar" (click)="iniciarEdicion(m)" title="Editar nombre">
+        ✏️ Editar
+      </button>
+      <button type="button" class="btn-icon eliminar" (click)="eliminar(m)" title="Eliminar">
+        🗑️
+      </button>
+    </div>
+  </div>
+</div>
